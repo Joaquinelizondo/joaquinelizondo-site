@@ -1,0 +1,103 @@
+/* ===== Footer (Projects grid) — Black & Orange (CSS puro) ===== */
+.footer-container{
+  --bg:#0d0d0d; --surface:#141414; --surface-2:#101010; --border:#1f1f1f;
+  --text:#f3f3f3; --muted:#b3b3b3; --accent:#ff6a00; --accent-600:#e65d00;
+  --radius:14px; --ring:0 0 0 3px rgba(255,106,0,.35);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35); --shadow-md:0 16px 36px rgba(0,0,0,.55);
+  background:var(--bg); color:var(--text); text-align:center; padding:32px 5vw;
+}
+.footer-container h1{ margin:0 0 14px; font-size:clamp(1.6rem,3.6vw,2.2rem); }
+/* Evita líneas decorativas heredadas */
+.footer-container h1::before, .footer-container h1::after{ content:none !important; }
+
+.project-grid{
+  --col-min:300px;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(var(--col-min),1fr));
+  gap:clamp(14px,2.4vw,24px); margin-top:22px; align-items:stretch;
+}
+
+/* Card clickeable (el Link) */
+.project-card{
+  display:grid; grid-template-rows:auto 1fr auto; gap:12px;
+  text-align:left; text-decoration:none; color:inherit;
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow-sm); padding:16px; position:relative; overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.project-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#2b2b2b; }
+.project-card:focus-visible{ outline:none; box-shadow:var(--shadow-md), var(--ring); }
+
+/* Ilustración / avatar */
+.card-illus{ width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#0e0e0e; border:1px solid var(--border); }
+.card-illus img{ width:100%; height:100%; object-fit:cover; display:block; }
+.avatar{ width:100%; height:100%; display:grid; place-items:center; font-weight:800; font-size:1.8rem; color:#ffd7bd; background:linear-gradient(135deg,#1a1a1a,#121212); }
+
+/* Título + chips */
+.card-title{ margin:2px 0 6px; font-size:clamp(1.06rem,2.4vw,1.25rem); }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.chip{ padding:6px 10px; border-radius:999px; font-size:.85rem; color:#ffd7bd; background:rgba(255,106,0,.12); border:1px solid rgba(255,106,0,.4); }
+.chip-more{ color:#ccc; background:transparent; border:1px dashed #383838; }
+
+/* Footer de la card */
+.card-footer{ display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border); }
+.cta{
+  font-weight:800; color:#121212; background:var(--accent);
+  padding:8px 12px; border-radius:10px; border:1px solid transparent;
+  box-shadow:0 10px 22px rgba(255,106,0,.25);
+  transition:background-color .18s ease, transform .06s ease;
+}
+.project-card:hover .cta{ background:var(--accent-600); }
+.cta:active{ transform:translateY(1px); }
+.arrow{ color:var(--accent); font-weight:700; }
+
+/* Responsive */
+@media (max-width: 900px){ .project-grid{ --col-min:260px; } }
+@media (max-width: 560px){
+  .footer-container{ padding:24px 4vw; }
+  .project-grid{ --col-min:240px; gap:14px; }
+  .project-card{ padding:14px; }
+}
+
+/* … (tu CSS negro/naranja existente de las cards) … */
+
+/* Área de carátula (foto o video) */
+.card-illus {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0e0e0e;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.media {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.avatar {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: #ffd7bd;
+  background: linear-gradient(135deg, #1a1a1a, #121212);
+}
+
+/* Indicador de video (no bloquea clic) */
+.play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  font-size: .9rem;
+  border: 1px solid rgba(255,255,255,.2);
+  pointer-events: none;
+}

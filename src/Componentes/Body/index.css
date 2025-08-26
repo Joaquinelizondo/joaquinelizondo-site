@@ -1,0 +1,195 @@
+/* ======= ESTILOS GENERALES ======= */
+.body {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #111; /* Fondo oscuro */
+  padding: 4vw 5vw; /* Espaciado optimizado */
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: white; /* Color de texto blanco para todo el cuerpo */
+  font-family: 'Arial', sans-serif; /* Fuente más limpia */
+}
+
+/* ======= PERFIL ======= */
+.profile {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3vw;
+}
+
+.profile-image {
+  width: 10vw;
+  max-width: 150px;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Efecto al pasar el mouse */
+}
+
+/* ======= TITULO ======= */
+.title {
+  text-align: center;
+  margin-bottom: 3vw;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  color: #ff6600; /* Naranja para el título */
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.title.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======= CAJA DE CONTENIDO ======= */
+.body1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 850px;
+  padding: 0 2vw;
+}
+
+.content-box {
+  background-color: #222; /* Fondo oscuro para la caja de contenido */
+  border-radius: 15px;
+  padding: 4vw;
+  max-width: 750px;
+  width: 90%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  word-wrap: break-word;
+}
+
+.content-box.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======= TEXTO ======= */
+p {
+  color: #ddd; /* Gris claro para mejor legibilidad */
+  margin: 0 0 20px 0; /* Espacio debajo de cada párrafo */
+  line-height: 1.8; /* Espaciado entre líneas */
+  font-size: 1.1rem;
+  text-align: justify; /* Alineación justificada para un aspecto limpio */
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2); /* Sombra sutil para mejorar la visibilidad */
+}
+
+ul {
+  margin: 0 0 20px 0; /* Espacio debajo de la lista */
+  padding-left: 1.5rem; /* Espaciado a la izquierda para la lista */
+}
+
+li {
+  margin-bottom: 10px; /* Espacio entre los elementos de la lista */
+  font-size: 1.1rem;
+}
+
+/* ======= ICONOS ======= */
+.tech-icons {
+  text-align: center;
+  margin-top: 3vw;
+}
+
+.tech-title {
+  color: white;
+  margin-bottom: 2vw;
+  font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+}
+
+.icons-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2vw;
+}
+
+.icons-container svg {
+  width: 8vw;
+  max-width: 40px;
+  height: auto;
+  color: white;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.icons-container svg:hover {
+  transform: scale(1.1);
+  color: rgb(255, 102, 0); /* Naranja al pasar el ratón */
+}
+
+/* ======= MEDIA QUERIES ======= */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .body {
+    padding: 4vw;
+  }
+
+  .content-box {
+    padding: 5vw;
+    max-width: 600px;
+  }
+
+  .profile-image {
+    width: 20vw;
+    max-width: 130px;
+  }
+
+  .title {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .body {
+    padding: 3vw;
+  }
+
+  .body1 {
+    width: 95%;
+    max-width: 85vw;
+  }
+
+  .content-box {
+    padding: 6vw;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .profile-image {
+    width: 25vw;
+    max-width: 120px;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .tech-title {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+  }
+
+  .icons-container svg {
+    width: 15vw;
+    max-width: 30px;
+  }
+}

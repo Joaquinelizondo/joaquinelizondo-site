@@ -1,0 +1,101 @@
+/* Contenedor del header */
+.header-container {
+  text-align: center; /* Centra el texto horizontalmente */
+  margin-top: 20px;
+  color: #fff !important; /* Color blanco para el texto */
+  width: 100%;
+  padding: 0 20px; /* Espacio lateral fijo */
+  box-sizing: border-box;
+  background-color: white; /* Fondo negro oscuro */
+}
+
+/* Header principal */
+.header {
+  width: 100%;
+  height: auto; /* Altura adaptable */
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  flex-direction: column;
+  max-width: 1200px; /* Evita que crezca demasiado en pantallas grandes */
+  text-align: center;
+  margin: 5vh auto; /* Margen adaptable */
+  background-color: white; /* Fondo negro oscuro */
+  padding: 40px 20px; /* Espaciado dentro del header */
+  border-radius: 20px; /* Bordes redondeados más suaves */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra para mayor profundidad */
+}
+
+/* Título principal */
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem); /* Tamaño escalable */
+  font-family: 'Arial', sans-serif;
+  color: #ff6600; /* Color naranja brillante */
+  white-space: nowrap; /* Evita el salto de línea */
+  overflow: hidden; /* Oculta texto desbordado */
+  border-right: 2px solid #ff6600; /* Efecto de cursor con color naranja */
+  animation: blink 0.7s step-end infinite; /* Parpadeo del cursor */
+  margin: 0; /* Elimina margen superior */
+}
+
+/* Subtítulo */
+h3 {
+  font-size: clamp(1rem, 3vw, 2rem); /* Tamaño escalable */
+  color: #ccc; /* Gris claro para el subtítulo */
+  margin-top: 10px;
+  font-family: 'Arial', sans-serif;
+  opacity: 0;
+  animation: fadeIn 2s ease-in-out forwards;
+  animation-delay: 4s; /* Aparece después del título */
+}
+
+/* Animación de parpadeo del cursor */
+@keyframes blink {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #ff6600; /* Cursor en color naranja brillante */
+  }
+}
+
+/* Efecto de aparición */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Media Queries para dispositivos */
+@media (max-width: 768px) {
+  .header {
+    margin-top: 10vh; /* Espacio ajustado en tablets */
+    padding: 40px 10px; /* Ajuste en los márgenes */
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 3.5rem); /* Ajuste para tablets */
+  }
+
+  h3 {
+    font-size: clamp(1rem, 2.5vw, 1.8rem); /* Ajuste de subtítulo */
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    margin-top: 8vh; /* Espacio ajustado en móviles */
+    padding: 0 5vw; /* Espaciado lateral ajustado */
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 4.5vw, 3rem); /* Escala mejor en móviles */
+  }
+
+  h3 {
+    font-size: clamp(0.9rem, 2vw, 1.5rem); /* Ajuste de subtítulo */
+  }
+}

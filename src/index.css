@@ -1,0 +1,40 @@
+/* 🔧 Apagá TODAS las líneas decorativas en títulos y secciones */
+h1, h2, h3, h4, h5, h6,
+.section-title, .title, .heading, .about-title, .banner-title {
+  border: 0 !important;
+  background-image: none !important;   /* por si la línea era un gradiente */
+  box-shadow: none !important;         /* por si era un inset shadow */
+}
+
+h1::before, h1::after,
+h2::before, h2::after,
+h3::before, h3::after,
+h4::before, h4::after,
+h5::before, h5::after,
+h6::before, h6::after,
+.section-title::before, .section-title::after,
+.title::before, .title::after,
+.heading::before, .heading::after,
+.about-title::before, .about-title::after,
+.banner-title::before, .banner-title::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Algunas plantillas dibujan una barra vertical en contenedores */
+.header, header,
+.banner, .hero, .card, .section, .container {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Por si quedara alguna pseudo-línea en contenedores */
+.header::before, .header::after,
+header::before, header::after,
+.banner::before, .banner::after,
+.hero::before, .hero::after,
+.section::before, .section::after,
+.container::before, .container::after {
+  content: none !important;
+  display: none !important;
+}
