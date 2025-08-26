@@ -66,7 +66,7 @@ export default function ProjectDetail() {
       {p.description && (
         <section className="pd-sections">
           <section className="pd-card">
-            <h2 className="pd-h2">Descripción</h2>
+            <h2 className="pd-h2">Description</h2>
             <p>{p.description}</p>
           </section>
         </section>
